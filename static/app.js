@@ -116,7 +116,7 @@ async function openConversation(id){
 }
 function appendInline(target,text){
  const parts=String(text??'').split(/(\*\*[^*\n]+\*\*|__[^_\n]+__|`[^`\n]+`)/g);
- parts.forEach(part=>{if(!part)return;const emphasis=part.match(/^(?:\*\*([^*\n]+)\*\*|__([^_\n]+__?)|`([^`\n]+)`)$/.exec(part));if(emphasis){const strong=document.createElement('strong');strong.textContent=emphasis[1]||emphasis[2]||emphasis[3];target.append(strong);}else target.append(document.createTextNode(part));});
+ parts.forEach(part=>{if(!part)return;const emphasis=part.match(/^(?:\*\*([^*\n]+)\*\*|__([^_\n]+)__|`([^`\n]+)`)$/);if(emphasis){const strong=document.createElement('strong');strong.textContent=emphasis[1]||emphasis[2]||emphasis[3];target.append(strong);}else target.append(document.createTextNode(part));});
 }
 function displayText(text){
  return String(text??'')
